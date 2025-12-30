@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mangosteen AR View</title>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden; /* ป้องกัน scrollbar เกินมา */
+        }
+        
+        model-viewer {
+            width: 100%;
+            height: 100%;
+            background-color: #f0f0f0;
+            --poster-color: #f0f0f0;
+        }
+
+        /* ปรับแต่งปุ่ม AR ให้ดูสวยงามขึ้น */
+        #ar-button {
+            background-color: white;
+            border-radius: 20px;
+            border: 1px solid #dadce0;
+            position: absolute;
+            bottom: 30px; /* ย้ายลงมาข้างล่างตามมาตรฐาน UX ของ AR */
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 10px 20px;
+            font-family: sans-serif;
+            font-weight: 500;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <model-viewer 
+        src="./public/model/mangosteen.glb" 
+        ar 
+        ar-modes="webxr scene-viewer quick-look" 
+        camera-controls 
+        auto-rotate 
+        shadow-intensity="1"
+        ar-scale="auto"> <button slot="ar-button" id="ar-button">
+            👋 Activate AR
+        </button>
+        
+    </model-viewer>
+
+</body>
+</html>
